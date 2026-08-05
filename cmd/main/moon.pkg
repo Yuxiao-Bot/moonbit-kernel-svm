@@ -1,0 +1,7 @@
+// import {
+//   "Yuxiao-Bot/kernel-svm" @lib,
+// }
+
+options(
+  "is-main": true,
+)

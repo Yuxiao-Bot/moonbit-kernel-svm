@@ -13,14 +13,14 @@ name = "Yuxiao-Bot/kernel-svm"
 
 version = "0.1.0"
 
-readme = "README.mbt.md"
+readme = "README.md"
 
-repository = ""
+repository = "https://github.com/Yuxiao-Bot/moonbit-kernel-svm"
 
 license = "Apache-2.0"
 
-keywords = []
+keywords = [ "svm", "machine-learning", "classification", "kernel", "smo" ]
 
 preferred_target = "wasm-gc"
 
-description = ""
+description = "Deterministic kernel SVM training and evaluation toolkit for MoonBit"

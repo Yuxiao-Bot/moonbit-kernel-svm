@@ -4,3 +4,5 @@ target/
 target
 .mooncakes/
 .moonagent/
+cmd/**/pkg.generated.mbti
+examples/**/pkg.generated.mbti

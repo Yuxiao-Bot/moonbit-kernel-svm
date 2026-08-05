@@ -1,7 +1,5 @@
-// import {
-//   "Yuxiao-Bot/kernel-svm" @lib,
-// }
+import {
+  "Yuxiao-Bot/kernel-svm" @svm,
+}
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

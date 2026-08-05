@@ -1,0 +1,727 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Yuxiao-Bot/kernel-svm"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn binary_config(Double, Kernel, Int, Int, Double, Double) -> Result[BinaryConfig, SvmError]
+
+pub fn binary_diagnostics_json(BinaryModelDiagnostics, ConvergenceReport) -> String
+
+pub fn binary_diagnostics_text(BinaryModelDiagnostics, ConvergenceReport) -> String
+
+pub fn binary_model_diagnostics(BinaryModel) -> BinaryModelDiagnostics
+
+pub fn binary_permutation_importance(BinaryModel, Dataset) -> Result[PermutationImportance, SvmError]
+
+pub fn binary_threshold_analysis(Array[Int], Array[Double], Int) -> Result[BinaryThresholdAnalysis, SvmError]
+
+pub fn class_weight(Int, Double) -> Result[ClassWeight, SvmError]
+
+pub fn classification_metrics(Array[Int], Array[Int]) -> Result[ClassificationMetrics, SvmError]
+
+pub fn classification_metrics_json(ClassificationMetrics) -> String
+
+pub fn classification_metrics_text(ClassificationMetrics) -> String
+
+pub fn cross_validate(Dataset, BinaryConfig, Int, ScalingPlan) -> Result[ValidationReport, SvmError]
+
+pub fn dataset(Array[Array[Double]], Array[Int], String) -> Result[Dataset, SvmError]
+
+pub fn dataset_profile(Dataset) -> DatasetProfile
+
+pub fn dataset_profile_json(DatasetProfile) -> String
+
+pub fn dataset_profile_text(DatasetProfile) -> String
+
+pub fn default_binary_config(Kernel) -> Result[BinaryConfig, SvmError]
+
+pub fn error_code(SvmError) -> String
+
+pub fn error_message(SvmError) -> String
+
+pub fn explain_binary_prediction(BinaryModel, Array[Double]) -> Result[BinaryPredictionExplanation, SvmError]
+
+pub fn explain_multiclass_prediction(MulticlassModel, Array[Double]) -> Result[MulticlassPredictionExplanation, SvmError]
+
+pub fn fit_scaler(Dataset, ScalerKind) -> Result[FeatureScaler, SvmError]
+
+pub fn kernel_diagnostics(Dataset, Kernel) -> Result[KernelDiagnostics, SvmError]
+
+pub fn kernel_diagnostics_json(KernelDiagnostics) -> String
+
+pub fn kernel_diagnostics_text(KernelDiagnostics) -> String
+
+pub fn kernel_matrix(Kernel, Dataset) -> Result[Array[Array[Double]], SvmError]
+
+pub fn kernel_value(Kernel, Array[Double], Array[Double]) -> Result[Double, SvmError]
+
+pub fn multiclass_diagnostics_json(MulticlassModelDiagnostics) -> String
+
+pub fn multiclass_diagnostics_text(MulticlassModelDiagnostics) -> String
+
+pub fn multiclass_model_diagnostics(MulticlassModel) -> MulticlassModelDiagnostics
+
+pub fn multiclass_permutation_importance(MulticlassModel, Dataset) -> Result[PermutationImportance, SvmError]
+
+pub fn multiclass_prediction_audit(MulticlassModel, Dataset) -> Result[PredictionAudit, SvmError]
+
+pub fn permutation_importance_json(PermutationImportance) -> String
+
+pub fn permutation_importance_text(PermutationImportance) -> String
+
+pub fn prediction_audit_json(PredictionAudit) -> String
+
+pub fn prediction_audit_text(PredictionAudit) -> String
+
+pub fn repeated_cross_validate(Dataset, BinaryConfig, Int, Int, ScalingPlan) -> Result[RepeatedValidationReport, SvmError]
+
+pub fn repeated_validation_json(RepeatedValidationReport) -> String
+
+pub fn repeated_validation_text(RepeatedValidationReport) -> String
+
+pub fn select_svm(Dataset, Array[SvmCandidate], Int, SelectionMetric) -> Result[SearchResult, SvmError]
+
+pub fn stratified_folds(Dataset, Int) -> Result[Array[StratifiedFold], SvmError]
+
+pub fn svm_candidate(String, BinaryConfig, ScalingPlan) -> SvmCandidate
+
+pub fn threshold_analysis_json(BinaryThresholdAnalysis) -> String
+
+pub fn threshold_analysis_text(BinaryThresholdAnalysis) -> String
+
+pub fn train_binary(Dataset, BinaryConfig) -> Result[BinaryModel, SvmError]
+
+pub fn train_binary_weighted(Dataset, Array[Double], Array[ClassWeight], BinaryConfig) -> Result[BinaryModel, SvmError]
+
+pub fn train_multiclass(Dataset, BinaryConfig) -> Result[MulticlassModel, SvmError]
+
+pub fn train_multiclass_weighted(Dataset, Array[Double], Array[ClassWeight], BinaryConfig) -> Result[MulticlassModel, SvmError]
+
+pub fn training_margin_diagnostics(BinaryModel, Dataset) -> Result[MarginDiagnostics, SvmError]
+
+pub fn validate_kernel(Kernel) -> Result[Unit, SvmError]
+
+pub fn weight_profile(Array[Double]) -> Result[WeightProfile, SvmError]
+
+pub fn weight_profile_json(WeightProfile) -> String
+
+pub fn weight_profile_text(WeightProfile) -> String
+
+// Errors
+
+// Types and methods
+pub struct BinaryConfig {
+  penalty_c : Double
+  selected_kernel : Kernel
+  iteration_limit : Int
+  unchanged_pass_limit : Int
+  kkt_tolerance : Double
+  alpha_change_epsilon : Double
+} derive(Eq, @debug.Debug)
+pub fn BinaryConfig::alpha_epsilon(Self) -> Double
+pub fn BinaryConfig::c(Self) -> Double
+pub fn BinaryConfig::kernel(Self) -> Kernel
+pub fn BinaryConfig::max_iterations(Self) -> Int
+pub fn BinaryConfig::max_passes(Self) -> Int
+pub fn BinaryConfig::tolerance(Self) -> Double
+
+pub struct BinaryModel {
+  support_rows : Array[Array[Double]]
+  support_class_labels : Array[Int]
+  support_alpha_values : Array[Double]
+  signed_coefficients : Array[Double]
+  bias_value : Double
+  input_columns : Int
+  model_kernel : Kernel
+  lower_class : Int
+  upper_class : Int
+  convergence_data : ConvergenceReport
+} derive(Eq, @debug.Debug)
+pub fn BinaryModel::bias(Self) -> Double
+pub fn BinaryModel::convergence(Self) -> ConvergenceReport
+pub fn BinaryModel::decision_value(Self, Array[Double]) -> Result[Double, SvmError]
+pub fn BinaryModel::feature_count(Self) -> Int
+pub fn BinaryModel::kernel(Self) -> Kernel
+pub fn BinaryModel::negative_class(Self) -> Int
+pub fn BinaryModel::positive_class(Self) -> Int
+pub fn BinaryModel::predict(Self, Array[Double]) -> Result[Int, SvmError]
+pub fn BinaryModel::predict_batch(Self, Array[Array[Double]]) -> Result[Array[Int], SvmError]
+pub fn BinaryModel::support_alphas(Self) -> Array[Double]
+pub fn BinaryModel::support_labels(Self) -> Array[Int]
+pub fn BinaryModel::support_vector_count(Self) -> Int
+pub fn BinaryModel::support_vectors(Self) -> Array[Array[Double]]
+
+pub struct BinaryModelDiagnostics {
+  retained_count : Int
+  lower_class_count : Int
+  upper_class_count : Int
+  smallest_alpha : Double
+  largest_alpha : Double
+  average_alpha : Double
+} derive(Eq, @debug.Debug)
+pub fn BinaryModelDiagnostics::maximum_alpha(Self) -> Double
+pub fn BinaryModelDiagnostics::mean_alpha(Self) -> Double
+pub fn BinaryModelDiagnostics::minimum_alpha(Self) -> Double
+pub fn BinaryModelDiagnostics::negative_support_vectors(Self) -> Int
+pub fn BinaryModelDiagnostics::positive_support_vectors(Self) -> Int
+pub fn BinaryModelDiagnostics::support_vectors(Self) -> Int
+
+pub struct BinaryPredictionExplanation {
+  output_class : Int
+  signed_decision_value : Double
+  model_bias : Double
+  ordered_contributions : Array[SupportContribution]
+} derive(Eq, @debug.Debug)
+pub fn BinaryPredictionExplanation::bias(Self) -> Double
+pub fn BinaryPredictionExplanation::contributions(Self) -> Array[SupportContribution]
+pub fn BinaryPredictionExplanation::decision_value(Self) -> Double
+pub fn BinaryPredictionExplanation::predicted_class(Self) -> Int
+
+pub struct BinaryThresholdAnalysis {
+  threshold_points : Array[ThresholdPoint]
+  observed_positive_count : Int
+  observed_negative_count : Int
+  roc_area : Double
+  average_precision_value : Double
+} derive(Eq, @debug.Debug)
+pub fn BinaryThresholdAnalysis::average_precision(Self) -> Double
+pub fn BinaryThresholdAnalysis::negative_count(Self) -> Int
+pub fn BinaryThresholdAnalysis::points(Self) -> Array[ThresholdPoint]
+pub fn BinaryThresholdAnalysis::positive_count(Self) -> Int
+pub fn BinaryThresholdAnalysis::roc_auc(Self) -> Double
+
+pub struct CandidateEvaluation {
+  original_index : Int
+  evaluated_name : String
+  metric_score : Double
+  validation_report : ValidationReport
+} derive(Eq, @debug.Debug)
+pub fn CandidateEvaluation::index(Self) -> Int
+pub fn CandidateEvaluation::name(Self) -> String
+pub fn CandidateEvaluation::score(Self) -> Double
+pub fn CandidateEvaluation::validation(Self) -> ValidationReport
+
+pub struct CandidateFailure {
+  original_index : Int
+  failed_name : String
+  failure_error : SvmError
+} derive(Eq, @debug.Debug)
+pub fn CandidateFailure::error(Self) -> SvmError
+pub fn CandidateFailure::index(Self) -> Int
+pub fn CandidateFailure::name(Self) -> String
+
+pub struct ClassMetric {
+  class_label : Int
+  true_positive_count : Int
+  false_positive_count : Int
+  false_negative_count : Int
+  class_support : Int
+  precision_value : Double
+  recall_value : Double
+  f1_value : Double
+} derive(Eq, @debug.Debug)
+pub fn ClassMetric::f1(Self) -> Double
+pub fn ClassMetric::false_negatives(Self) -> Int
+pub fn ClassMetric::false_positives(Self) -> Int
+pub fn ClassMetric::label(Self) -> Int
+pub fn ClassMetric::precision(Self) -> Double
+pub fn ClassMetric::recall(Self) -> Double
+pub fn ClassMetric::support(Self) -> Int
+pub fn ClassMetric::true_positives(Self) -> Int
+
+pub struct ClassProfile {
+  class_label : Int
+  observation_count : Int
+  observation_proportion : Double
+} derive(Eq, @debug.Debug)
+pub fn ClassProfile::count(Self) -> Int
+pub fn ClassProfile::label(Self) -> Int
+pub fn ClassProfile::proportion(Self) -> Double
+
+pub struct ClassScoreProfile {
+  profiled_class : Int
+  positive_observations : Int
+  negative_observations : Int
+  positive_score_minimum : Double
+  positive_score_maximum : Double
+  positive_score_mean : Double
+  negative_score_minimum : Double
+  negative_score_maximum : Double
+  negative_score_mean : Double
+  mean_score_separation : Double
+} derive(Eq, @debug.Debug)
+pub fn ClassScoreProfile::class_label(Self) -> Int
+pub fn ClassScoreProfile::maximum_negative_score(Self) -> Double
+pub fn ClassScoreProfile::maximum_positive_score(Self) -> Double
+pub fn ClassScoreProfile::minimum_negative_score(Self) -> Double
+pub fn ClassScoreProfile::minimum_positive_score(Self) -> Double
+pub fn ClassScoreProfile::negative_count(Self) -> Int
+pub fn ClassScoreProfile::negative_mean_score(Self) -> Double
+pub fn ClassScoreProfile::positive_count(Self) -> Int
+pub fn ClassScoreProfile::positive_mean_score(Self) -> Double
+pub fn ClassScoreProfile::score_separation(Self) -> Double
+
+pub struct ClassWeight {
+  weighted_label : Int
+  weight_value : Double
+} derive(Eq, @debug.Debug)
+pub fn ClassWeight::label(Self) -> Int
+pub fn ClassWeight::value(Self) -> Double
+
+pub struct ClassificationMetrics {
+  ordered_classes : Array[Int]
+  confusion_counts : Array[Array[Int]]
+  class_metrics : Array[ClassMetric]
+  total_observations : Int
+  accuracy_value : Double
+  error_rate_value : Double
+  balanced_accuracy_value : Double
+  macro_precision_value : Double
+  macro_recall_value : Double
+  macro_f1_value : Double
+  micro_precision_value : Double
+  micro_recall_value : Double
+  micro_f1_value : Double
+  weighted_precision_value : Double
+  weighted_recall_value : Double
+  weighted_f1_value : Double
+} derive(Eq, @debug.Debug)
+pub fn ClassificationMetrics::accuracy(Self) -> Double
+pub fn ClassificationMetrics::balanced_accuracy(Self) -> Double
+pub fn ClassificationMetrics::classes(Self) -> Array[Int]
+pub fn ClassificationMetrics::confusion_matrix(Self) -> Array[Array[Int]]
+pub fn ClassificationMetrics::error_rate(Self) -> Double
+pub fn ClassificationMetrics::macro_f1(Self) -> Double
+pub fn ClassificationMetrics::macro_precision(Self) -> Double
+pub fn ClassificationMetrics::macro_recall(Self) -> Double
+pub fn ClassificationMetrics::micro_f1(Self) -> Double
+pub fn ClassificationMetrics::micro_precision(Self) -> Double
+pub fn ClassificationMetrics::micro_recall(Self) -> Double
+pub fn ClassificationMetrics::observation_count(Self) -> Int
+pub fn ClassificationMetrics::per_class(Self) -> Array[ClassMetric]
+pub fn ClassificationMetrics::weighted_f1(Self) -> Double
+pub fn ClassificationMetrics::weighted_precision(Self) -> Double
+pub fn ClassificationMetrics::weighted_recall(Self) -> Double
+
+pub struct ConvergenceReport {
+  completed_iterations : Int
+  completed_pair_updates : Int
+  retained_support_vectors : Int
+  largest_kkt_violation : Double
+  final_dual_objective : Double
+  reached_stopping_condition : Bool
+} derive(Eq, @debug.Debug)
+pub fn ConvergenceReport::converged(Self) -> Bool
+pub fn ConvergenceReport::dual_objective(Self) -> Double
+pub fn ConvergenceReport::iterations(Self) -> Int
+pub fn ConvergenceReport::max_kkt_violation(Self) -> Double
+pub fn ConvergenceReport::pair_updates(Self) -> Int
+pub fn ConvergenceReport::support_vectors(Self) -> Int
+
+pub struct Dataset {
+  feature_rows : Array[Array[Double]]
+  class_labels : Array[Int]
+  dataset_name : String
+  column_count : Int
+  sorted_classes : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn Dataset::class_count(Self, Int) -> Int
+pub fn Dataset::classes(Self) -> Array[Int]
+pub fn Dataset::feature_count(Self) -> Int
+pub fn Dataset::features(Self) -> Array[Array[Double]]
+pub fn Dataset::labels(Self) -> Array[Int]
+pub fn Dataset::name(Self) -> String
+pub fn Dataset::row(Self, Int) -> Result[Array[Double], SvmError]
+pub fn Dataset::row_count(Self) -> Int
+pub fn Dataset::subset(Self, Array[Int], String) -> Result[Self, SvmError]
+
+pub struct DatasetProfile {
+  source_name : String
+  source_row_count : Int
+  source_feature_count : Int
+  source_class_count : Int
+  feature_profiles : Array[FeatureProfile]
+  class_profiles : Array[ClassProfile]
+  feature_centroid : Array[Double]
+  smallest_squared_row_norm : Double
+  largest_squared_row_norm : Double
+  average_squared_row_norm : Double
+} derive(Eq, @debug.Debug)
+pub fn DatasetProfile::centroid(Self) -> Array[Double]
+pub fn DatasetProfile::class_count(Self) -> Int
+pub fn DatasetProfile::classes(Self) -> Array[ClassProfile]
+pub fn DatasetProfile::feature_count(Self) -> Int
+pub fn DatasetProfile::features(Self) -> Array[FeatureProfile]
+pub fn DatasetProfile::maximum_squared_norm(Self) -> Double
+pub fn DatasetProfile::mean_squared_norm(Self) -> Double
+pub fn DatasetProfile::minimum_squared_norm(Self) -> Double
+pub fn DatasetProfile::name(Self) -> String
+pub fn DatasetProfile::row_count(Self) -> Int
+
+pub struct FeatureImportance {
+  source_feature_index : Int
+  unpermuted_accuracy : Double
+  permuted_accuracy_value : Double
+  measured_accuracy_drop : Double
+} derive(Eq, @debug.Debug)
+pub fn FeatureImportance::accuracy_drop(Self) -> Double
+pub fn FeatureImportance::baseline_accuracy(Self) -> Double
+pub fn FeatureImportance::feature_index(Self) -> Int
+pub fn FeatureImportance::permuted_accuracy(Self) -> Double
+
+pub struct FeatureProfile {
+  source_column : Int
+  minimum_value : Double
+  maximum_value : Double
+  arithmetic_mean : Double
+  population_variance : Double
+  population_standard_deviation : Double
+  constant_column : Bool
+} derive(Eq, @debug.Debug)
+pub fn FeatureProfile::feature_index(Self) -> Int
+pub fn FeatureProfile::is_constant(Self) -> Bool
+pub fn FeatureProfile::maximum(Self) -> Double
+pub fn FeatureProfile::mean(Self) -> Double
+pub fn FeatureProfile::minimum(Self) -> Double
+pub fn FeatureProfile::standard_deviation(Self) -> Double
+pub fn FeatureProfile::variance(Self) -> Double
+
+pub struct FeatureScaler {
+  scaler_kind : ScalerKind
+  offset_values : Array[Double]
+  scale_values : Array[Double]
+  constant_columns : Array[Bool]
+  input_columns : Int
+} derive(Eq, @debug.Debug)
+pub fn FeatureScaler::feature_count(Self) -> Int
+pub fn FeatureScaler::inverse_row(Self, Array[Double]) -> Result[Array[Double], SvmError]
+pub fn FeatureScaler::kind(Self) -> ScalerKind
+pub fn FeatureScaler::offsets(Self) -> Array[Double]
+pub fn FeatureScaler::scales(Self) -> Array[Double]
+pub fn FeatureScaler::transform_dataset(Self, Dataset, String) -> Result[Dataset, SvmError]
+pub fn FeatureScaler::transform_row(Self, Array[Double]) -> Result[Array[Double], SvmError]
+
+pub struct FoldEvaluation {
+  fold_number : Int
+  training_rows : Array[Int]
+  testing_rows : Array[Int]
+  actual_labels : Array[Int]
+  predicted_labels : Array[Int]
+  fold_metrics : ClassificationMetrics
+  fitted_scaler : FeatureScaler?
+} derive(Eq, @debug.Debug)
+pub fn FoldEvaluation::actual(Self) -> Array[Int]
+pub fn FoldEvaluation::index(Self) -> Int
+pub fn FoldEvaluation::metrics(Self) -> ClassificationMetrics
+pub fn FoldEvaluation::predicted(Self) -> Array[Int]
+pub fn FoldEvaluation::scaler(Self) -> FeatureScaler?
+pub fn FoldEvaluation::test_indices(Self) -> Array[Int]
+pub fn FoldEvaluation::train_indices(Self) -> Array[Int]
+
+pub(all) enum Kernel {
+  Linear
+  Rbf(Double)
+  Polynomial(Double, Double, Int)
+} derive(Eq, @debug.Debug)
+pub fn Kernel::name(Self) -> String
+
+pub struct KernelDiagnostics {
+  matrix_entry_count : Int
+  smallest_entry : Double
+  largest_entry : Double
+  average_entry : Double
+  average_diagonal : Double
+  largest_symmetry_error : Double
+} derive(Eq, @debug.Debug)
+pub fn KernelDiagnostics::diagonal_mean(Self) -> Double
+pub fn KernelDiagnostics::entry_count(Self) -> Int
+pub fn KernelDiagnostics::maximum(Self) -> Double
+pub fn KernelDiagnostics::maximum_symmetry_error(Self) -> Double
+pub fn KernelDiagnostics::mean(Self) -> Double
+pub fn KernelDiagnostics::minimum(Self) -> Double
+
+pub struct MarginDiagnostics {
+  fitted_observation_count : Int
+  incorrect_count : Int
+  violating_count : Int
+  smallest_margin : Double
+  largest_margin : Double
+  average_margin : Double
+} derive(Eq, @debug.Debug)
+pub fn MarginDiagnostics::margin_violation_count(Self) -> Int
+pub fn MarginDiagnostics::maximum_margin(Self) -> Double
+pub fn MarginDiagnostics::mean_margin(Self) -> Double
+pub fn MarginDiagnostics::minimum_margin(Self) -> Double
+pub fn MarginDiagnostics::misclassified_count(Self) -> Int
+pub fn MarginDiagnostics::observation_count(Self) -> Int
+
+pub struct MulticlassModel {
+  ordered_classes : Array[Int]
+  class_models : Array[BinaryModel]
+  input_columns : Int
+} derive(Eq, @debug.Debug)
+pub fn MulticlassModel::binary_models(Self) -> Array[BinaryModel]
+pub fn MulticlassModel::classes(Self) -> Array[Int]
+pub fn MulticlassModel::decision_values(Self, Array[Double]) -> Result[Array[Double], SvmError]
+pub fn MulticlassModel::feature_count(Self) -> Int
+pub fn MulticlassModel::model_count(Self) -> Int
+pub fn MulticlassModel::predict(Self, Array[Double]) -> Result[Int, SvmError]
+pub fn MulticlassModel::predict_batch(Self, Array[Array[Double]]) -> Result[Array[Int], SvmError]
+
+pub struct MulticlassModelDiagnostics {
+  fitted_class_count : Int
+  retained_support_counts : Array[Int]
+  fitted_convergence_reports : Array[ConvergenceReport]
+  retained_support_total : Int
+  every_model_converged : Bool
+} derive(Eq, @debug.Debug)
+pub fn MulticlassModelDiagnostics::all_converged(Self) -> Bool
+pub fn MulticlassModelDiagnostics::class_count(Self) -> Int
+pub fn MulticlassModelDiagnostics::convergence_reports(Self) -> Array[ConvergenceReport]
+pub fn MulticlassModelDiagnostics::support_counts(Self) -> Array[Int]
+pub fn MulticlassModelDiagnostics::total_support_vectors(Self) -> Int
+
+pub struct MulticlassPredictionExplanation {
+  output_class : Int
+  ordered_classes : Array[Int]
+  ordered_scores : Array[Double]
+} derive(Eq, @debug.Debug)
+pub fn MulticlassPredictionExplanation::classes(Self) -> Array[Int]
+pub fn MulticlassPredictionExplanation::predicted_class(Self) -> Int
+pub fn MulticlassPredictionExplanation::scores(Self) -> Array[Double]
+
+pub struct PermutationImportance {
+  original_accuracy : Double
+  ordered_importances : Array[FeatureImportance]
+} derive(Eq, @debug.Debug)
+pub fn PermutationImportance::baseline_accuracy(Self) -> Double
+pub fn PermutationImportance::feature_count(Self) -> Int
+pub fn PermutationImportance::ranked_features(Self) -> Array[FeatureImportance]
+
+pub struct PredictionAudit {
+  audited_observations : Array[PredictionObservation]
+  audited_class_profiles : Array[ClassScoreProfile]
+  audit_metrics : ClassificationMetrics
+  correct_prediction_count : Int
+  incorrect_prediction_count : Int
+  smallest_winning_margin : Double
+  largest_winning_margin : Double
+  average_winning_margin : Double
+} derive(Eq, @debug.Debug)
+pub fn PredictionAudit::accuracy(Self) -> Double
+pub fn PredictionAudit::class_score_profiles(Self) -> Array[ClassScoreProfile]
+pub fn PredictionAudit::correct_count(Self) -> Int
+pub fn PredictionAudit::incorrect_count(Self) -> Int
+pub fn PredictionAudit::maximum_winning_margin(Self) -> Double
+pub fn PredictionAudit::mean_winning_margin(Self) -> Double
+pub fn PredictionAudit::metrics(Self) -> ClassificationMetrics
+pub fn PredictionAudit::minimum_winning_margin(Self) -> Double
+pub fn PredictionAudit::misclassified_observations(Self) -> Array[PredictionObservation]
+pub fn PredictionAudit::observation_count(Self) -> Int
+pub fn PredictionAudit::observations(Self) -> Array[PredictionObservation]
+
+pub struct PredictionObservation {
+  source_row_index : Int
+  observed_class : Int
+  selected_class : Int
+  selected_score : Double
+  runner_up_class : Int
+  runner_up_score : Double
+  selected_margin : Double
+  ordered_scores : Array[Double]
+  prediction_correct : Bool
+} derive(Eq, @debug.Debug)
+pub fn PredictionObservation::actual_class(Self) -> Int
+pub fn PredictionObservation::is_correct(Self) -> Bool
+pub fn PredictionObservation::predicted_class(Self) -> Int
+pub fn PredictionObservation::row_index(Self) -> Int
+pub fn PredictionObservation::scores(Self) -> Array[Double]
+pub fn PredictionObservation::second_class(Self) -> Int
+pub fn PredictionObservation::second_score(Self) -> Double
+pub fn PredictionObservation::winning_margin(Self) -> Double
+pub fn PredictionObservation::winning_score(Self) -> Double
+
+pub struct RepeatedValidationReport {
+  round_reports : Array[ValidationReport]
+  folds_per_round : Int
+  accuracy_mean : Double
+  accuracy_minimum : Double
+  accuracy_maximum : Double
+  accuracy_deviation : Double
+  macro_f1_mean : Double
+  macro_f1_minimum : Double
+  macro_f1_maximum : Double
+  macro_f1_deviation : Double
+} derive(Eq, @debug.Debug)
+pub fn RepeatedValidationReport::accuracy_standard_deviation(Self) -> Double
+pub fn RepeatedValidationReport::fold_count(Self) -> Int
+pub fn RepeatedValidationReport::macro_f1_standard_deviation(Self) -> Double
+pub fn RepeatedValidationReport::maximum_accuracy(Self) -> Double
+pub fn RepeatedValidationReport::maximum_macro_f1(Self) -> Double
+pub fn RepeatedValidationReport::mean_accuracy(Self) -> Double
+pub fn RepeatedValidationReport::mean_macro_f1(Self) -> Double
+pub fn RepeatedValidationReport::minimum_accuracy(Self) -> Double
+pub fn RepeatedValidationReport::minimum_macro_f1(Self) -> Double
+pub fn RepeatedValidationReport::repetition_count(Self) -> Int
+pub fn RepeatedValidationReport::reports(Self) -> Array[ValidationReport]
+
+pub(all) enum ScalerKind {
+  StandardScale
+  MinMaxScale(Double, Double)
+} derive(Eq, @debug.Debug)
+
+pub(all) enum ScalingPlan {
+  NoScaling
+  StandardScaling
+  MinMaxScaling(Double, Double)
+} derive(Eq, @debug.Debug)
+
+pub struct SearchResult {
+  successful_candidates : Array[CandidateEvaluation]
+  failed_candidates : Array[CandidateFailure]
+  selected_original_index : Int
+  selected_name : String
+  selected_score : Double
+  selected_metric : SelectionMetric
+  selected_validation : ValidationReport
+  selected_model : MulticlassModel
+  selected_scaler : FeatureScaler?
+} derive(Eq, @debug.Debug)
+pub fn SearchResult::best_index(Self) -> Int
+pub fn SearchResult::best_name(Self) -> String
+pub fn SearchResult::best_score(Self) -> Double
+pub fn SearchResult::candidates(Self) -> Array[CandidateEvaluation]
+pub fn SearchResult::failures(Self) -> Array[CandidateFailure]
+pub fn SearchResult::metric(Self) -> SelectionMetric
+pub fn SearchResult::model(Self) -> MulticlassModel
+pub fn SearchResult::predict(Self, Array[Double]) -> Result[Int, SvmError]
+pub fn SearchResult::scaler(Self) -> FeatureScaler?
+pub fn SearchResult::validation(Self) -> ValidationReport
+
+pub(all) enum SelectionMetric {
+  SelectAccuracy
+  SelectBalancedAccuracy
+  SelectMacroF1
+  SelectWeightedF1
+} derive(Eq, @debug.Debug)
+
+pub struct StratifiedFold {
+  fold_index : Int
+  training_indices : Array[Int]
+  testing_indices : Array[Int]
+} derive(Eq, @debug.Debug)
+pub fn StratifiedFold::index(Self) -> Int
+pub fn StratifiedFold::test_indices(Self) -> Array[Int]
+pub fn StratifiedFold::train_indices(Self) -> Array[Int]
+
+pub struct SupportContribution {
+  retained_index : Int
+  retained_row : Array[Double]
+  retained_label : Int
+  retained_alpha : Double
+  evaluated_kernel_value : Double
+  signed_decision_contribution : Double
+} derive(Eq, @debug.Debug)
+pub fn SupportContribution::alpha(Self) -> Double
+pub fn SupportContribution::class_label(Self) -> Int
+pub fn SupportContribution::contribution(Self) -> Double
+pub fn SupportContribution::kernel_value(Self) -> Double
+pub fn SupportContribution::support_index(Self) -> Int
+pub fn SupportContribution::support_vector(Self) -> Array[Double]
+
+pub struct SvmCandidate {
+  candidate_name : String
+  binary_configuration : BinaryConfig
+  candidate_scaling : ScalingPlan
+} derive(Eq, @debug.Debug)
+pub fn SvmCandidate::config(Self) -> BinaryConfig
+pub fn SvmCandidate::name(Self) -> String
+pub fn SvmCandidate::scaling(Self) -> ScalingPlan
+
+pub(all) enum SvmError {
+  EmptyDataset
+  EmptyFeatureSet
+  RaggedRow(Int, Int, Int)
+  LabelLengthMismatch(Int, Int)
+  NonFiniteFeature(Int, Int)
+  SingleClassDataset
+  InvalidSubsetIndex(Int, Int)
+  DuplicateSubsetIndex(Int)
+  InvalidKernelParameter(String, Double)
+  KernelDimensionMismatch(Int, Int)
+  InvalidConfiguration(String, Double)
+  InvalidIterationCount(Int)
+  InvalidWeight(Int, Double)
+  WeightLengthMismatch(Int, Int)
+  InvalidClassWeight(Int, Double)
+  DuplicateClassWeight(Int)
+  ZeroEffectiveWeight
+  InvalidBinaryClassCount(Int)
+  PredictionDimensionMismatch(Int, Int)
+  TrainingDidNotConverge(Int)
+  NumericFailure(String)
+  InvalidFoldCount(Int)
+  InsufficientClassSamples(Int, Int, Int)
+  EmptyMetricInput
+  MetricLengthMismatch(Int, Int)
+  UnknownClassLabel(Int)
+  InvalidCandidateCount(Int)
+  NoValidCandidate
+  NonFiniteReportValue(String)
+} derive(Eq, @debug.Debug)
+
+pub struct ThresholdPoint {
+  score_threshold : Double
+  accepted_true_positives : Int
+  accepted_false_positives : Int
+  rejected_true_negatives : Int
+  rejected_false_negatives : Int
+  true_positive_rate_value : Double
+  false_positive_rate_value : Double
+  precision_value : Double
+  recall_value : Double
+} derive(Eq, @debug.Debug)
+pub fn ThresholdPoint::false_negatives(Self) -> Int
+pub fn ThresholdPoint::false_positive_rate(Self) -> Double
+pub fn ThresholdPoint::false_positives(Self) -> Int
+pub fn ThresholdPoint::precision(Self) -> Double
+pub fn ThresholdPoint::recall(Self) -> Double
+pub fn ThresholdPoint::threshold(Self) -> Double
+pub fn ThresholdPoint::true_negatives(Self) -> Int
+pub fn ThresholdPoint::true_positive_rate(Self) -> Double
+pub fn ThresholdPoint::true_positives(Self) -> Int
+
+pub struct ValidationReport {
+  fold_evaluations : Array[FoldEvaluation]
+  aggregate_metrics : ClassificationMetrics
+  evaluated_observations : Int
+  scaling_plan : ScalingPlan
+} derive(Eq, @debug.Debug)
+pub fn ValidationReport::fold_count(Self) -> Int
+pub fn ValidationReport::folds(Self) -> Array[FoldEvaluation]
+pub fn ValidationReport::metrics(Self) -> ClassificationMetrics
+pub fn ValidationReport::observation_count(Self) -> Int
+pub fn ValidationReport::scaling(Self) -> ScalingPlan
+
+pub struct WeightProfile {
+  weight_count : Int
+  minimum_weight : Double
+  maximum_weight : Double
+  total_weight : Double
+  average_weight : Double
+  effective_observation_count : Double
+} derive(Eq, @debug.Debug)
+pub fn WeightProfile::count(Self) -> Int
+pub fn WeightProfile::effective_sample_size(Self) -> Double
+pub fn WeightProfile::maximum(Self) -> Double
+pub fn WeightProfile::mean(Self) -> Double
+pub fn WeightProfile::minimum(Self) -> Double
+pub fn WeightProfile::total(Self) -> Double
+
+// Type aliases
+
+// Traits
+

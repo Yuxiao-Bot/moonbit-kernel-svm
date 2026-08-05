@@ -16,6 +16,7 @@ pub(all) enum SvmError {
   InvalidWeight(Int, Double)
   WeightLengthMismatch(Int, Int)
   InvalidClassWeight(Int, Double)
+  DuplicateClassWeight(Int)
   ZeroEffectiveWeight
   InvalidBinaryClassCount(Int)
   PredictionDimensionMismatch(Int, Int)
@@ -50,6 +51,7 @@ pub fn error_code(error : SvmError) -> String {
     InvalidWeight(_, _) => "invalid_weight"
     WeightLengthMismatch(_, _) => "weight_length_mismatch"
     InvalidClassWeight(_, _) => "invalid_class_weight"
+    DuplicateClassWeight(_) => "duplicate_class_weight"
     ZeroEffectiveWeight => "zero_effective_weight"
     InvalidBinaryClassCount(_) => "invalid_binary_class_count"
     PredictionDimensionMismatch(_, _) => "prediction_dimension_mismatch"

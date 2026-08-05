@@ -28,6 +28,8 @@ pub fn error_message(error : SvmError) -> String {
       "dataset row count \{rows} differs from weight count \{weights}"
     InvalidClassWeight(label, value) =>
       "weight for class \{label} is invalid: \{value}"
+    DuplicateClassWeight(label) =>
+      "class weight for label \{label} occurs more than once"
     ZeroEffectiveWeight =>
       "at least one class has zero effective training weight"
     InvalidBinaryClassCount(count) =>

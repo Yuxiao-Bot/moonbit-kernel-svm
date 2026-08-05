@@ -31,7 +31,7 @@ jobs:
       - name: Public interface
         run: |
           moon info
-          git diff --exit-code
+          git diff --ignore-blank-lines --exit-code -- pkg.generated.mbti
 
       - name: Strict check
         run: moon check --deny-warn

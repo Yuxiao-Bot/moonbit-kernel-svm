@@ -1,0 +1,5 @@
+import {
+  "Yuxiao-Bot/kernel-svm" @svm,
+}
+
+pkgtype(kind: "executable")
